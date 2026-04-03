@@ -16,7 +16,7 @@ public static class DecisionEndpoints
         group.MapPost("/", async (CreateDecisionCommand command, ISender sender, CancellationToken ct) =>
         {
             var result = await sender.Send(command, ct);
-            return Results.Created($"/api/decisions/{result.Id}", result);
+            return Results.CreatedAtRoute("GetDecision", new { id = result.Id }, result);
         })
         .WithName("CreateDecision")
         ;
