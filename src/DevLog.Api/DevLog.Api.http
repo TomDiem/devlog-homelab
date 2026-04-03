@@ -1,0 +1,82 @@
+@host = http://localhost:5011
+
+### 1. Crear una decisión
+POST {{host}}/api/decisions
+Content-Type: application/json
+
+{
+  "title": "Usar Supabase sobre Firebase",
+  "context": "Necesito auth + DB en Trivel, evaluando opciones BaaS",
+  "rationale": "Supabase es open source, tiene PostgreSQL real y el free tier es generoso",
+  "project": "trivel",
+  "tags": ["database", "auth", "infra"]
+}
+
+###
+
+### 2. Listar todas las decisiones
+GET {{host}}/api/decisions
+Accept: application/json
+
+###
+
+### 3. Filtrar por proyecto
+GET {{host}}/api/decisions?project=trivel
+Accept: application/json
+
+###
+
+### 4. Filtrar por status y tag
+GET {{host}}/api/decisions?status=Proposed&tag=database
+Accept: application/json
+
+###
+
+### 5. Obtener una decisión por id (reemplazá el GUID)
+@id = 00000000-0000-0000-0000-000000000000
+
+GET {{host}}/api/decisions/{{id}}
+Accept: application/json
+
+###
+
+### 6. Aceptar la decisión (Proposed → Accepted)
+# DecisionStatus: 0=Proposed, 1=Accepted, 2=Deprecated, 3=Superseded
+PATCH {{host}}/api/decisions/{{id}}/status
+Content-Type: application/json
+
+{
+  "newStatus": 1,
+  "reason": "Validado con el equipo, costeo OK"
+}
+
+###
+
+### 7. Deprecar la decisión (Accepted → Deprecated)
+PATCH {{host}}/api/decisions/{{id}}/status
+Content-Type: application/json
+
+{
+  "newStatus": 2,
+  "reason": "Reemplazada por nueva arquitectura"
+}
+
+###
+
+### 8. Transición inválida — debería devolver 422
+# Proposed → Deprecated es inválido según la state machine
+PATCH {{host}}/api/decisions/{{id}}/status
+Content-Type: application/json
+
+{
+  "newStatus": 2,
+  "reason": "Esto debería fallar"
+}
+
+###
+
+### 9. Ver timeline (historial de estados)
+GET {{host}}/api/decisions/{{id}}/timeline
+Accept: application/json
+
+###

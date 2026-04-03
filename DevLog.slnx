@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DevLog.Api/DevLog.Api.csproj" />
+    <Project Path="src/DevLog.Application/DevLog.Application.csproj" />
+    <Project Path="src/DevLog.Domain/DevLog.Domain.csproj" />
+    <Project Path="src/DevLog.Infrastructure/DevLog.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DevLog.IntegrationTests/DevLog.IntegrationTests.csproj" />
+    <Project Path="tests/DevLog.UnitTests/DevLog.UnitTests.csproj" />
+  </Folder>
+</Solution>
